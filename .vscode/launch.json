@@ -1,0 +1,38 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": ".NET Core Attach",
+            "type": "coreclr",
+            "request": "attach"
+        },
+        {
+            "name": "Attach to .NET Functions",
+            "type": "coreclr",
+            "request": "attach",
+            "processId": "${command:azureFunctions.pickProcess}"
+        },
+        {
+            "name": "Launch Azure Functions",
+            "type": "coreclr",
+            "request": "launch",
+            "preLaunchTask": "func: host start",
+            "program": "${workspaceFolder}/CrudFunction/bin/Debug/net9.0/CrudFunction.dll",
+            "args": [],
+            "cwd": "${workspaceFolder}/CrudFunction",
+            "console": "internalConsole",
+            "stopAtEntry": false,
+            "env": {
+                "ASPNETCORE_ENVIRONMENT": "Development",
+                "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+                "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+                "StorageConnection": "UseDevelopmentStorage=true",
+                "SqlServer": "Server=localhost;Database=CrudFunction;User Id=sa;Password=Your_password123;TrustServerCertificate=True;",
+                "RedisConnection": "localhost:6379"
+            }
+        }
+    ]
+}
